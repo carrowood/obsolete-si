@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<library>
+  <!--JBuilder Library Definition File-->
+  <fullname>Log4Java</fullname>
+  <class>
+    <path>[lib/Log4J/log4j.jar]</path>
+    <path>[lib/Log4J/log4j-core.jar]</path>
+  </class>
+</library>
+

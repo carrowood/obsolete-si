@@ -1,0 +1,22 @@
+In this document I use "/n" to represent where a newline character is required.
+This is not the literal slash and letter n.
+
+0 = Create new user.
+    @0@,@username@,@password@,@EmailAddress@,@FirstName@,@LastName@,@clientVersion@/n
+1 = Log on to the system
+    @1@,@username@,@password@,@protocolVersion@,@clientVersion@/n
+
+
+
+500 = Success.
+    @500@/n
+501 = Log in failed. Check username or password.
+    @501@/n
+502 = Log in failed. Too many users.  Try again later.
+    @502@/n
+503 = You are not logged in.
+    @503@/n
+504 = Could not create user.  Invalid information.
+    @504@/n
+505 = Could not create user.  Username taken.
+    @505@/n

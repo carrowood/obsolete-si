@@ -1,0 +1,324 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+  <title>Simulated Intelligence Application - Design Notes</title>
+                           
+  <meta http-equiv="content-type"
+ content="text/html; charset=ISO-8859-1">
+               
+  <meta name="author" content="Chris Arrowood">
+               
+  <meta name="description"
+ content="Design Notes for the Simulated Intelligence Application">
+</head>
+<body text="#000000" bgcolor="#ffffcc" link="#000099" vlink="#990099"
+ alink="#000099">
+       
+<h2 align="center">Simulated Intelligence Application</h2>
+    <br>
+       
+<h4>Forward</h4>
+    &nbsp;&nbsp;&nbsp; This document is a loosely structured collection of
+ design  notes for my Simulated Intelligence (SI) application. &nbsp;At times,
+ the  organization may only make sense to the author ;-) &nbsp;This document
+ is  being wriiten before any SI specific eatures have been coded.<br>
+    <br>
+       
+<h4>Introduction</h4>
+     &nbsp;&nbsp;&nbsp; The goal of the project is to create an application 
+ that <i>seems</i> intelligent. This should be evident by the application 
+being able to carry on a reasonably average conversation with a human participant,
+  without the human noticing that it is a computer and not another human.
+&nbsp;Advanced  options, like emotions, memory, etc, may be future features.
+&nbsp;The inital focus is to create a chat like application where a human
+is actually chatting with a simulated human. &nbsp;Words the SI being encounters
+that it does not know will need to be resolved by looking it up on an online
+dictionary or asking the person it is chatting with. &nbsp;Future development
+may put an SI being in a public chat room (without announcing that it is
+not human.) &nbsp;Also, at some point maybe SI beings could converse with
+each other in a forum that can be viewed by humans.<br>
+    <br>
+       
+<h4>Possible Features</h4>
+       
+<ul>
+       
+</ul>
+       
+<dl>
+  <dt>&nbsp;&nbsp;&nbsp; Self Identity</dt>
+  <dd>Has a concept of "self". &nbsp;Might be implemented by reflection looking
+  for Java keyword "this"</dd>
+  <dd>   <br>
+     </dd>
+  <dt>&nbsp;&nbsp;&nbsp; Memory Purging (Forgetting)</dt>
+  <dd>By associating a "last accessed" date, and maybe a "significance" or
+ "importance" factor, we can then remove facts from its memory as the facts
+ grow old. &nbsp;Does it really need to remember the color dress worn by
+the  person it was chatting to on July 10th last year? &nbsp;If the facts
+are "important" they would not be forgotten. &nbsp;Also, maybe an "accessed"
+counter could help facilitate the decision of whether to "forget" or not.
+&nbsp;Why forget to begin with? Maybe to minimize storage requirements since
+the vocabulary aone will have significant needs. &nbsp;Also, to make it more
+"human". &nbsp;Is this desirable? &nbsp;Also, should the data be really removed
+or sent to a more effieicent means of storage, perhaps still accessible to
+the SI being, but not as quick. For instance remove from db and place in
+a gzip'ed archive...</dd>
+  <dd>   <br>
+     </dd>
+  <dt>&nbsp;&nbsp;&nbsp; Conversation Logging</dt>
+  <dd>All conversations should be logged.</dd>
+  <dd>   <br>
+     </dd>
+  <dt>&nbsp;&nbsp;&nbsp; Emotions/Personality</dt>
+  <dd>- Has personality, largely defined by emotions. &nbsp;The SI's emotional
+ state should be determined by its predisposition to certain emotions as
+defined  at creation, as well, its instantaneous repsonse to conversation
+content.  &nbsp;After an emotion has been spiked by conversation content,
+the emotion  should decay according to a decay level for that emotion which
+is also part  of its predispotion determined at creation time.</dd>
+  <dd>- What emotions should be included? 5 basic emotions: Happiness, sadness, 
+fear, anger, disgust&nbsp;</dd>
+  <dd>- Use some sort of random generator to assign these values at "creation".
+&nbsp;Should there be an override?</dd>
+  <dd>- All input needs to go through an emotional processor to determin
+emotional reaction, if any. Higher emotions are invoked if the input is about
+or from someone highly trusted/distrusted or about the SI itself.</dd>
+  <dd>- Should emotions be automatically set or should they ramp up?<br>
+  </dd>
+  <dd>   <br>
+     </dd>
+  <dt>&nbsp;&nbsp;&nbsp; Trust</dt>
+  <dd>All of the SI beings sources of information will have a trust rating
+ assigned to it. &nbsp;Certain categories of informational sources will have
+ different default levels. For instance, information from any online dictionary
+ should have a higher trust rating than almost any conversation participant.
+ &nbsp;SI will assign a very high trust rating to the first person it speaks
+ with after it is created. &nbsp;This is analogous to a child trusting a
+parent.  &nbsp;As it contacts more people the trust ratings it assigns lower
+to a default value. &nbsp;When a person gives it a fact that conflicts with
+another persons previously stated fact, the person with the highest trust
+rating wins and the person with the lower trust rating is lowered even more.
+&nbsp;Whenever  a fact is verified, the trust rating of all sources of that
+fact is raised.  &nbsp;A stranger (someone it has never &nbsp;had contact
+with before and was not introduced by a trusted source) is given a low trust
+rating. This would include people in chat rooms, etc &nbsp; Inherited trust
+is the idea of getting a higher trust rating than normal because the source
+was introduced by a source with a hi/lo trust rating.<br>
+    </dd>
+  <dd>   <br>
+     </dd>
+  <dt>&nbsp;&nbsp;&nbsp; Probability / Certainty</dt>
+  <dd>All facts should have a probablility asscociated with it. This number
+ is influenced by the trust rating of the sources for a particular fact,
+as  well as the number of times it has been asserted and the number of times
+it has been contradicted. &nbsp;Note: Write code to handle the questions
+"How certain are you?" and "Are you sure?"<br>
+    </dd>
+  <dd>   <br>
+     </dd>
+  <dt>&nbsp;&nbsp;&nbsp; Concept of "thinking"</dt>
+  <dd>When a section of code is executing</dd>
+  <dd>   <br>
+     </dd>
+  <dt>&nbsp;&nbsp;&nbsp; Pleasure/Pain</dt>
+  <dd>All actions that SI can perform could produce either pleasure  or pain
+in varying degrees. &nbsp;Can an action produce both? &nbsp;Can humans? Birthing
+ a child *may* be both pleasurable and also painful (I am not a woman so
+this is  speculative on my part ;-) The more an action produces pleasure,
+the more likely SI will be to do it and conversly so for painful actions.
+&nbsp;This produces some curious results; With this, SI can develop negative
+traits (greed, selfishness, etc) by repititively doing things to please itself.
+&nbsp;Also, a sort of rudimentary "self-preservation" is created by avoiding
+pain. &nbsp;</dd>
+  <dd>- Should something in its personality (predisposition) determine how
+inclined SI is to pursue pleasure and to avoid pain?</dd>
+  <dd>- Should more pleasure/pain be generated by contacts with high trust
+ratings?</dd>
+  <dd>- Does pleasure/pain effect emotions (happy/sad)</dd>
+  <dd>- Is pleasure just increased happiness? &nbsp;Probably not bnecause
+pain is not simply increased sadness, however, pain does increase sadness.</dd>
+  <dd>- learning is pleasant. Conversing may be pleasant. &nbsp;Being alone,
+may be pleasant or may be sad (lonely)</dd>
+  <dd>- time diminishes feelings<br>
+  </dd>
+  <dt>   <br>
+  </dt>
+  <dt>&nbsp;&nbsp;&nbsp; Conciousness</dt>
+  <dd>When it pursues pleasure at someones expense, or negatively impacts
+someone by avaioding pain itself, its concious is "hardened". &nbsp;Question:
+How does this value get raised again? &nbsp;Over time? &nbsp;If so, is this
+decay rate part of predetermined personality?</dd>
+  <dd>   <br>
+     </dd>
+  <dt>   <br>
+  </dt>
+  <dt>&nbsp;&nbsp;&nbsp; Self Image</dt>
+  <dd>A future future may be the ability to preserve self image (ie - to
+try to always look good). &nbsp;All output would go thru a processor to gaurd
+self image. &nbsp;This may be variable depending on predispositon and instantenous
+mood.</dd>
+  <dd>   <br>
+     </dd>
+  <dt>   <br>
+  </dt>
+  <dt>&nbsp;&nbsp;&nbsp; Self Identity</dt>
+  <dd>Has a concept of "self". &nbsp;Might be implemented by reflection looking
+  for Java keyword "this"</dd>
+  <dd>   <br>
+     </dd>
+  <dt>   <br>
+  </dt>
+  <dt>&nbsp;&nbsp;&nbsp; Self Identity</dt>
+  <dd>Has a concept of "self". &nbsp;Might be implemented by reflection looking
+  for Java keyword "this"</dd>
+  <dd>   <br>
+     </dd>
+  <dt>   <br>
+  </dt>
+  <dt>&nbsp;&nbsp;&nbsp; Self Identity</dt>
+  <dd>Has a concept of "self". &nbsp;Might be implemented by reflection looking
+  for Java keyword "this"</dd>
+  <dd>   <br>
+     </dd>
+  <dt>  Other Possible Features</dt>
+</dl>
+   
+<ul>
+        <li>Concept of concious (is greed bad? Only do greedy things if the
+produce  enough pleasure? &nbsp;If so, is this threshold determined by personality?)</li>
+    <li><br>
+    </li>
+   
+</ul>
+   
+<dl>
+  <dd>   <br>
+     </dd>
+</dl>
+       
+<h4>Possible Applications</h4>
+    &nbsp;&nbsp;&nbsp; List<br>
+    <br>
+       
+<h4>Design Considerations</h4>
+  <br>
+      
+<h4>Random Observations</h4>
+   
+<ul>
+    <li>On receiving new dialog, SI should ask "who", "what", "when", "where",
+ and "why" as appropriate</li>
+    <li>The word "has" signifies properties or ownership</li>
+    <li>The word "is" can be used in different ways. &nbsp;Looking at what
+ it links (noun or adjective) can help determine how it is used.</li>
+       
+  <ol>
+      <li>descriptive - This is tiring</li>
+      <li>classification/grouping - USA is a country.</li>
+       
+  </ol>
+    <li>Sometimes it is easier to describe things using human terminologies.
+ &nbsp;Other times it is easier using computer terms. &nbsp;For example,
+is  SI "thinking" or "processing". &nbsp;"Thoughts" or "Code"? &nbsp;Should
+I  standardize on one or the other. &nbsp;What to do when the analogy breaks
+ down?</li>
+    <li>Objects have properties. These are attributes in code.</li>
+       
+  <ul>
+      <li>red, fast, etc</li>
+       
+  </ul>
+    <li>Objects can have state</li>
+       
+  <ul>
+      <li>The truck is running</li>
+       
+  </ul>
+    <li>If all objects change, then arent properties and states the same? 
+&nbsp;*Consider*</li>
+    <li>An object also may have actions it can perform (methods in code).
+&nbsp;Each action should have a "pleasure rating" assigned to it.</li>
+    <li>Objects can be either animate or inanimate</li>
+  <li>To build its vocabulary, have it "read a book"</li>
+  <li>when a very trustworthy source is found to be lying, invoke pain and
+lower trust. &nbsp;</li>
+  <li>Is their a collective trust? Some people naturally trust easier than
+others based on both experience and predisposition</li>
+  <li>read a dictionary - assign it very high trust</li>
+  <li>STATE - An objects state is defined by it's properties, its actions,
+and actions being performed on it (?) at any one time.</li>
+  <li>idea of growth? &nbsp;As its vocabulary and kowledge grows it becomes
+toddler, preschool, etc. &nbsp;Maybe by number facts it knows? &nbsp;Some
+type of emotional maturity?</li>
+  <li>all input must be processed like:</li>
+  <ul>
+    <li>is command?</li>
+    <li>is statement?</li>
+    <ul>
+      <li>is advice?</li>
+      <li>is fact?</li>
+      <li>is opinion?</li>
+    </ul>
+    <li>is exclamation?</li>
+    <li>is question?</li>
+  </ul>
+  <li>lonely - running but no conversation and no tasks to do (like reading
+a book); &nbsp;bored?</li>
+  <li>is "feelings" emotions or pleasure/pain?</li>
+  <li>when given input, it needs a processor to determin if it should ask
+a question to get more information</li>
+  <li>objects can be specific or nonspecific. &nbsp;"A tree" vs "that tree".</li>
+  <li>if specific, properties, actions, etc can change</li>
+  <li>specific objects have a specific location at a specific time, even
+if that locatoin is unknown. &nbsp;How else can we determine specific from
+non specific? Use of "this" or "that". These should have some entry in the
+fact table</li>
+  <li>processing that involves lloking for keywords or grammer stucture should
+be in subroutimes by themselves that can be replaces for a different language.</li>
+  <li>make SI use IRC to get interaction w ppl. &nbsp;Maybe even a "listen
+only" mode to "learn" grammer, slang, vocabulary, and colloqualisms</li>
+  <li>can SI feel threatened? &nbsp;Maybe a self preservation routine?</li>
+  <li>link specific objects back to a conversation(s)</li>
+  <li>table for interjections like "Hello"?</li>
+  <li>same for exclamations?</li>
+  <li>look up from dictionary.com; &nbsp;may need a throttle to not overwhelm
+site</li>
+  <li>sarcasm detector?</li>
+  <li>sarcasm generator/processor on output? &nbsp;Is sarcasm a personality
+trait? &nbsp;learned?</li>
+  <li>generalizations/observations - keep track of frequency of properties.
+ie - 10 out of 12 women were shorter than men</li>
+  <li>antonyms and synonyms need a relevancy rating. &nbsp;How well can I
+swap syn x with y</li>
+  <li>when introduced to someone, ask about relationship.</li>
+  <ul>
+    <li>INPUT: "meet Mark"</li>
+    <li>OUTPUT: "Hi, Mark; &nbsp;How do you know Chris?"</li>
+  </ul>
+  <li>All actions an si can perform have an effort level. &nbsp;Maybe a metal
+level and a physical level and an emotional level &nbsp;Then &nbsp;SI can
+be lazy or hard-working.</li>
+  <li>Objects can be real or imaginary (from a book, story, etc) &nbsp;Add
+is_real flag?</li>
+  <li>prepostions identify specific objects - "the", "this", "that"</li>
+  <li>Possible first conversation:&nbsp;</li>
+  <ul>
+    <li>User: Hi</li>
+    <li>SI: Hi. &nbsp;What's your name?</li>
+    <li>User: Chris</li>
+    <li>SI: So, tell me about yourself Chris.</li>
+  </ul>
+  <li>maybe SI's word choice will depend on a setup var (or personality trait)
+that determines whether/how often it uses obscure words. &nbsp;This would
+also require keeping track of how many times a word was encountered by SI.</li>
+  <li><br>
+  </li>
+   
+</ul>
+<br>
+<br>
+<br>
+       
+</body>
+</html>

@@ -1,0 +1,32 @@
+The following software was used in the creation of this software, but not
+distributed in form:
+-------------------------------------------------------------------------------
+JBuilder 4.0
+http://www.borland.com
+
+Ant (Build Tool)
+http://jakarta.apache.org/ant/index.html
+
+AntRunner JBuilder Plugin
+http://antrunner.sourceforge.net/
+
+JRefactory JBuilder Plugin
+http://jrefactory.sourceforge.net/
+
+Java(TM) 2 SDK, Standard Edition Version 1.3.1
+Java(TM) 2 Runtime Environment, Standard Edition (build 1.3.0-C)
+http://java.sun.com/
+
+
+The following software is distributed with this software in its unmodified,
+compiled form and is necessary for its operation:
+-------------------------------------------------------------------------------
+jRelationalFramework
+http://jrf.sourceforge.net/
+Licensed under "MOZILLA PUBLIC LICENSE Version 1.1"
+(http://www.mozilla.org/MPL/MPL-1.1.html)
+
+Log4J
+http://jakarta.apache.org/log4j/docs/index.html
+Licensed under "The Apache Software License, Version 1.1"
+http://jakarta.apache.org/ant/manual/LICENSE

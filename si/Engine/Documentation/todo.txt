@@ -1,0 +1,6 @@
+- should not be able to add a new user if email is not unique
+- check min client version
+- limit # of users logged in at a time (502).  Simultaneous?
+- hide password ******* in CLI client
+- System Params in dropCreateTables and elsewhere should be FINALs in SystemParameter class
+- GUI for server showing status (# logged in, #conversations, caches, mem, etc).  Use JGraph. Google for examples or try http://www.igidr.ac.in/~ajayshah/COMPUTING/JGRAPH-DEMOS/jgraph-examples.html

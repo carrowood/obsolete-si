@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<library>
+  <!--JBuilder Library Definition File-->
+  <fullname>Cybertivity Common Code</fullname>
+  <class>
+    <path>[../../common/Java/Build/Jars/common.jar]</path>
+  </class>
+  <source>
+    <path>../../common/Java/Source</path>
+  </source>
+</library>
+
